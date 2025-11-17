@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thẻ Cá Nhân 2 Mặt</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --blue-100: #e6f1ff;
+            --blue-300: #8bc1ff;
+            --blue-500: #3d86ff;
+            --blue-700: #1d4ed8;
+            --accent-pink: #ff8ada;
+            --accent-mint: #7ef8d6;
+            --accent-yellow: #ffe873;
+            --shadow: rgba(12, 54, 114, 0.25);
+            --qr-border: rgba(24, 91, 178, 0.2);
+        }
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            background: radial-gradient(circle at top, rgba(173, 216, 255, 0.5), transparent 55%),
+                        radial-gradient(circle at bottom, rgba(51, 122, 255, 0.35), transparent 60%),
+                        #f5fbff;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: #0f172a;
+        }
+        .deck {
+            display: grid;
+            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            width: min(960px, 100%);
+        }
+        .card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 86 / 54;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px -32px var(--shadow);
+            transition: transform 200ms ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card__inner {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 28px;
+        }
+        .card--front {
+            background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+            color: white;
+        }
+        .card--front::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160" fill="none"%3E%3Cdefs%3E%3CradialGradient id="g" cx="0" cy="0" r="1" gradientTransform="translate(120 80) rotate(90) scale(80 120)"%3E%3Cstop stop-color="%23ffffff" stop-opacity="0.12"/%3E%3Cstop offset="1" stop-color="%23ffffff" stop-opacity="0"/%3E%3C/stop%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width="240" height="160" fill="url(%23g)"/%3E%3C/svg%3E');
+            opacity: 0.35;
+        }
+        .card__stickers {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .sticker {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Baloo 2", "Poppins", cursive;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            font-size: 12px;
+            padding: 12px 16px;
+            border-radius: 50px;
+            transform: rotate(-8deg);
+            box-shadow: 0 12px 24px -12px rgba(12, 54, 114, 0.6);
+            background: white;
+        }
+        .sticker--sparkle {
+            top: 22px;
+            right: 42px;
+            background: radial-gradient(circle at top, var(--accent-pink), white 60%);
+        }
+        .sticker--vibes {
+            bottom: 28px;
+            left: 32px;
+            background: radial-gradient(circle at 40% 30%, white, var(--accent-yellow));
+            font-size: 13px;
+        }
+        .sticker--smile {
+            top: 48%;
+            right: -18px;
+            transform: rotate(14deg);
+            background: white;
+            font-size: 28px;
+            padding: 16px;
+        }
+        .front__logo {
+            letter-spacing: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+        .front__headline {
+            margin-top: auto;
+            font-size: 28px;
+            line-height: 1.1;
+        }
+        .front__subtitle {
+            margin-top: 12px;
+            font-size: 15px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+        .card--back {
+            background: white;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+        .back__header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .back__avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-mint), var(--blue-300));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #0f172a;
+            box-shadow: inset 0 0 0 3px white, 0 12px 24px -18px var(--shadow);
+        }
+        .back__name {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .back__title {
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: rgba(15, 23, 42, 0.6);
+            margin-top: 2px;
+        }
+        .back__info {
+            margin-top: 20px;
+            display: grid;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .back__info span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back__info i {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(14, 165, 233, 0.15));
+            color: var(--blue-700);
+            font-style: normal;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .back__footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+        .qr {
+            width: 110px;
+            height: 110px;
+            padding: 10px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.02));
+            border: 1px solid var(--qr-border);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+            display: grid;
+            place-items: center;
+        }
+        .qr svg {
+            width: 100%;
+            height: 100%;
+        }
+        .back__cta {
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: rgba(15, 23, 42, 0.65);
+            line-height: 1.4;
+        }
+        @media (max-width: 720px) {
+            body {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <article class="card card--front">
+            <div class="card__inner">
+                <div class="front__logo">GENZ IDENTITY</div>
+                <div class="card__stickers" aria-hidden="true">
+                    <span class="sticker sticker--sparkle">VIBES</span>
+                    <span class="sticker sticker--vibes">No Bad Days</span>
+                    <span class="sticker sticker--smile">😊</span>
+                </div>
+                <h1 class="front__headline">Xin chào!<br>Đây là thẻ GenZ của tôi</h1>
+                <p class="front__subtitle">Cảm ơn vì đã quét QR</p>
+            </div>
+        </article>
+        <article class="card card--back">
+            <div class="card__inner">
+                <header class="back__header">
+                    <div class="back__avatar">HN</div>
+                    <div>
+                        <div class="back__name">Hà Nguyên</div>
+                        <div class="back__title">UI Designer & Content Creator</div>
+                    </div>
+                </header>
+                <section class="back__info">
+                    <span><i>@</i>hanguyen@example.com</span>
+                    <span><i>☎</i>+84 912 345 678</span>
+                    <span><i>🌐</i>hanguyen.me</span>
+                    <span><i>📍</i>Hà Nội, Việt Nam</span>
+                </section>
+                <footer class="back__footer">
+                    <div class="back__cta">
+                        Kết nối với mình<br>qua mã QR nhé!
+                    </div>
+                    <div class="qr" role="img" aria-label="QR cá nhân">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#fff" />
+                            <rect x="10" y="10" width="28" height="28" fill="#0f172a" rx="5" />
+                            <rect x="82" y="10" width="28" height="28" fill="#0f172a" rx="5" />
+                            <rect x="10" y="82" width="28" height="28" fill="#0f172a" rx="5" />
+                            <rect x="50" y="50" width="10" height="10" fill="#0f172a" />
+                            <rect x="70" y="50" width="10" height="10" fill="#0f172a" />
+                            <rect x="50" y="70" width="10" height="10" fill="#0f172a" />
+                            <rect x="70" y="70" width="10" height="10" fill="#0f172a" />
+                            <rect x="62" y="30" width="8" height="8" fill="#0f172a" />
+                            <rect x="82" y="52" width="8" height="8" fill="#0f172a" />
+                            <rect x="94" y="68" width="8" height="8" fill="#0f172a" />
+                            <rect x="36" y="26" width="6" height="6" fill="#0f172a" />
+                            <rect x="34" y="52" width="8" height="8" fill="#0f172a" />
+                            <rect x="26" y="60" width="8" height="8" fill="#0f172a" />
+                            <rect x="46" y="94" width="8" height="8" fill="#0f172a" />
+                            <rect x="66" y="94" width="8" height="8" fill="#0f172a" />
+                            <rect x="86" y="94" width="8" height="8" fill="#0f172a" />
+                        </svg>
+                    </div>
+                </footer>
+            </div>
+        </article>
+    </div>
+</body>
+</html>
